@@ -38,12 +38,15 @@ type AudienceFilter = {
     min_order_count?: number;
     languages?: string[];
     never_purchased?: boolean;
+    /** Exclude anyone with a shipped/delivered order in the last N days. Never-buyers are kept. */
+    skip_ordered_within_days?: number;
 };
 
 type Recipient = { email: string; first_name: string | null; language_pref: string; total_spent?: number };
 
+class RecipientFilterError extends Error {}
+
 async function getFilteredRecipients(filter: AudienceFilter): Promise<Recipient[]> {
-    let rawRecipients: Recipient[] = [];
     const { data, error } = await supabaseAdmin.rpc("filter_marketing_recipients", {
         p_min_spent: filter.min_spent ?? null,
         p_max_spent: filter.max_spent ?? null,
@@ -52,15 +55,18 @@ async function getFilteredRecipients(filter: AudienceFilter): Promise<Recipient[
         p_min_order_count: filter.min_order_count ?? null,
         p_languages: (filter.languages && filter.languages.length > 0 && filter.languages.length < 3) ? filter.languages : null,
         p_never_purchased: filter.never_purchased ?? false,
+        // Only sent when set, so campaigns without it keep working against an older function signature.
+        ...(filter.skip_ordered_within_days ? { p_skip_ordered_within_days: filter.skip_ordered_within_days } : {}),
     });
 
+    // Fail closed. This used to fall back to every customer with an email,
+    // which ignored both the audience filter and email_suppression — so a
+    // filter error turned a targeted send into a blast to unsubscribers.
     if (error) {
         console.error("[Filter Recipients]", error);
-        const { data: fallback } = await supabaseAdmin.from("customers").select("email, first_name, language_pref").not("email", "is", null);
-        rawRecipients = (fallback || []) as Recipient[];
-    } else {
-        rawRecipients = (data || []) as Recipient[];
+        throw new RecipientFilterError(error.message);
     }
+    const rawRecipients = (data || []) as Recipient[];
 
     // Deduplicate by lowercased email address
     const uniqueMap = new Map<string, Recipient>();
@@ -348,6 +354,9 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ success: true, sent: sentCount, failed: failedCount });
     } catch (err) {
         console.error("[Marketing Send]", err);
+        if (err instanceof RecipientFilterError) {
+            return NextResponse.json({ error: `Could not load the audience, nothing sent: ${err.message}` }, { status: 500 });
+        }
         return NextResponse.json({ error: "Send failed" }, { status: 500 });
     }
 }
