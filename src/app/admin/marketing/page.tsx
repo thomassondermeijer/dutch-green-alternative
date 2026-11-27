@@ -46,6 +46,7 @@ type AudienceFilter = {
     languages?: string[];
     has_purchased_product?: string[];
     never_purchased?: boolean;
+    skip_ordered_within_days?: number;
 };
 
 /**
@@ -823,6 +824,21 @@ export default function MarketingPage() {
                                                 <option value="90">90+ days inactive</option>
                                                 <option value="180">180+ days inactive</option>
                                                 <option value="365">1+ year inactive</option>
+                                            </select>
+                                        </div>
+                                        {/* Skip Recent Buyers */}
+                                        <div>
+                                            <label style={{ fontSize: "0.75rem", fontWeight: 600, color: "#64748b", display: "block", marginBottom: "4px" }}>Skip Recent Buyers</label>
+                                            <select value={audienceFilter.skip_ordered_within_days || ""}
+                                                onChange={e => setAudienceFilter({ ...audienceFilter, skip_ordered_within_days: e.target.value ? Number(e.target.value) : undefined })}
+                                                title="Leaves out anyone with a shipped or delivered order in this period. Customers who never ordered are still included."
+                                                style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #e2e8f0", fontSize: "0.85rem", fontFamily: "inherit", boxSizing: "border-box" }}>
+                                                <option value="">Off</option>
+                                                <option value="7">Bought in last 7 days</option>
+                                                <option value="14">Bought in last 14 days</option>
+                                                <option value="30">Bought in last 30 days</option>
+                                                <option value="60">Bought in last 60 days</option>
+                                                <option value="90">Bought in last 90 days</option>
                                             </select>
                                         </div>
                                         {/* Min Order Count */}
