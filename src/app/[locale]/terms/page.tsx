@@ -30,7 +30,7 @@ const content: Record<Locale, {
 }> = {
     de: {
         title: "Allgemeine Geschäftsbedingungen",
-        lastUpdated: "Letzte Aktualisierung: 03.03.2022",
+        lastUpdated: "Letzte Aktualisierung: 07.12.2026",
         tocTitle: "Inhaltsübersicht",
         articles: [
             {
@@ -115,7 +115,7 @@ const content: Record<Locale, {
             },
             {
                 id: "art13", title: "Artikel 13 – Zahlung", paragraphs: [
-                    "Die vom Verbraucher zu zahlenden Beträge sind innerhalb von 7 Werktagen nach Beginn der Bedenkzeit zu zahlen.",
+                    "Die Zahlung erfolgt auf Rechnung per Banküberweisung. Die vom Verbraucher zu zahlenden Beträge sind innerhalb von 14 Tagen nach dem Bestelldatum (Rechnungsdatum) zu zahlen.",
                     "Im Falle der Nichtzahlung ist der Unternehmer berechtigt, dem Verbraucher alle angemessenen Kosten in Rechnung zu stellen.",
                 ]
             },
@@ -148,7 +148,7 @@ const content: Record<Locale, {
     },
     nl: {
         title: "Algemene Voorwaarden",
-        lastUpdated: "Laatst bijgewerkt: 03-03-2022",
+        lastUpdated: "Laatst bijgewerkt: 07-12-2026",
         tocTitle: "Inhoudsopgave",
         articles: [
             {
@@ -233,7 +233,7 @@ const content: Record<Locale, {
             },
             {
                 id: "art13", title: "Artikel 13 – Betaling", paragraphs: [
-                    "De door de consument verschuldigde bedragen dienen binnen 7 werkdagen na het ingaan van de bedenktijd te worden voldaan.",
+                    "Betaling geschiedt op factuur per bankoverschrijving. De door de consument verschuldigde bedragen dienen binnen 14 dagen na de besteldatum (factuurdatum) te worden voldaan.",
                     "Bij niet-betaling is de ondernemer gerechtigd de consument alle redelijke kosten in rekening te brengen.",
                 ]
             },
@@ -266,7 +266,7 @@ const content: Record<Locale, {
     },
     en: {
         title: "Terms & Conditions",
-        lastUpdated: "Last updated: March 3, 2022",
+        lastUpdated: "Last updated: December 7, 2026",
         tocTitle: "Table of Contents",
         articles: [
             {
@@ -351,7 +351,7 @@ const content: Record<Locale, {
             },
             {
                 id: "art13", title: "Article 13 – Payment", paragraphs: [
-                    "Amounts owed by the consumer must be paid within 7 working days of the start of the cooling-off period.",
+                    "Payment is made on invoice by bank transfer. Amounts owed by the consumer must be paid within 14 days of the order date (invoice date).",
                     "In case of non-payment, the entrepreneur is entitled to charge the consumer all reasonable costs.",
                 ]
             },
