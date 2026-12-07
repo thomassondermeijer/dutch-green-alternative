@@ -395,6 +395,20 @@ export function CheckoutForm({ locale, dict }: CheckoutFormProps) {
                             </label>
                         ))}
                     </div>
+                    {paymentMethod === "invoice" && (
+                        <div className={styles.invoiceHow}>
+                            <h3 className={styles.invoiceHowTitle}>📄 {dict.checkout.invoiceHow.title}</h3>
+                            <ol className={styles.invoiceHowSteps}>
+                                <li>{dict.checkout.invoiceHow.step1}</li>
+                                <li>{dict.checkout.invoiceHow.step2}</li>
+                                <li>{dict.checkout.invoiceHow.step3}</li>
+                            </ol>
+                            <div className={styles.invoiceHowPerks}>
+                                <span>✓ {dict.checkout.invoiceHow.noFee}</span>
+                                <span>✓ {dict.checkout.invoiceHow.payLater}</span>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
 

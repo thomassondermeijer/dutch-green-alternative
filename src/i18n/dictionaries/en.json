@@ -101,7 +101,7 @@
         "country": "Country",
         "paymentMethod": "Payment Method",
         "orderSummary": "Order Summary",
-        "placeOrder": "Place Order",
+        "placeOrder": "Order with obligation to pay",
         "processing": "Processing...",
         "successTitle": "Thank you for your order!",
         "successMessage": "Your order number is: {orderNumber}. You will receive a confirmation email shortly.",
@@ -118,7 +118,15 @@
         "awaitingPayment": "Awaiting Payment",
         "checkSpam": "Didn't receive an email? Please check your spam or junk folder.",
         "invoiceNoticeTitle": "📄 Invoice Payment",
-        "invoiceNoticeText": "Your invoice has been sent to your email. Please transfer the amount within 14 days. If you don't see the email, check your spam folder — it's important as all payment reminders will also be sent by email."
+        "invoiceNoticeText": "Your invoice has been sent to your email. Please transfer the amount within 14 days. If you don't see the email, check your spam folder — it's important as all payment reminders will also be sent by email.",
+        "invoiceHow": {
+            "title": "How paying on invoice works",
+            "step1": "You order and receive the invoice by email right away.",
+            "step2": "We ship your order within 1–2 business days.",
+            "step3": "You pay by bank transfer within 14 days.",
+            "noFee": "No extra fees",
+            "payLater": "Receive first, pay later"
+        }
     },
     "account": {
         "title": "My Account",

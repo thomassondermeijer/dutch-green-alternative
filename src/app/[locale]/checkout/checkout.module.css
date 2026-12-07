@@ -422,6 +422,38 @@
     display: none;
 }
 
+/* "How paying on invoice works" explainer under the payment options */
+.invoiceHow {
+    margin-top: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    background-color: rgba(45, 90, 61, 0.04);
+}
+
+.invoiceHowTitle {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+}
+
+.invoiceHowSteps {
+    margin: 0 0 var(--space-sm);
+    padding-left: 1.25rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    color: var(--color-text-light);
+}
+
+.invoiceHowPerks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
 .paymentIcon {
     width: 40px;
     height: 28px;

@@ -101,7 +101,7 @@
         "country": "Land",
         "paymentMethod": "Betaalmethode",
         "orderSummary": "Besteloverzicht",
-        "placeOrder": "Nu bestellen",
+        "placeOrder": "Bestellen en betalen",
         "processing": "Wordt verwerkt...",
         "successTitle": "Bedankt voor uw bestelling!",
         "successMessage": "Uw bestelnummer is: {orderNumber}. U ontvangt een bevestiging per e-mail.",
@@ -118,7 +118,15 @@
         "awaitingPayment": "Wacht op betaling",
         "checkSpam": "Geen e-mail ontvangen? Controleer uw spam- of ongewenste berichtenmap.",
         "invoiceNoticeTitle": "📄 Betalen op factuur",
-        "invoiceNoticeText": "Uw factuur is naar uw e-mailadres verzonden. Gelieve het bedrag binnen 14 dagen over te maken. Controleer ook uw spammap — alle betalingsherinneringen worden eveneens per e-mail verzonden."
+        "invoiceNoticeText": "Uw factuur is naar uw e-mailadres verzonden. Gelieve het bedrag binnen 14 dagen over te maken. Controleer ook uw spammap — alle betalingsherinneringen worden eveneens per e-mail verzonden.",
+        "invoiceHow": {
+            "title": "Zo werkt betalen op factuur",
+            "step1": "U bestelt en ontvangt de factuur direct per e-mail.",
+            "step2": "Wij verzenden uw bestelling binnen 1–2 werkdagen.",
+            "step3": "U maakt het bedrag binnen 14 dagen over.",
+            "noFee": "Geen extra kosten",
+            "payLater": "Eerst ontvangen, dan betalen"
+        }
     },
     "account": {
         "title": "Mijn account",

@@ -101,7 +101,7 @@
         "country": "Land",
         "paymentMethod": "Zahlungsmethode",
         "orderSummary": "Bestellübersicht",
-        "placeOrder": "Jetzt bestellen",
+        "placeOrder": "Zahlungspflichtig bestellen",
         "processing": "Wird verarbeitet...",
         "successTitle": "Vielen Dank für Ihre Bestellung!",
         "successMessage": "Ihre Bestellnummer lautet: {orderNumber}. Sie erhalten eine Bestätigung per E-Mail.",
@@ -118,7 +118,15 @@
         "awaitingPayment": "Zahlung ausstehend",
         "checkSpam": "Keine E-Mail erhalten? Bitte überprüfen Sie Ihren Spam- oder Junk-Ordner.",
         "invoiceNoticeTitle": "📄 Kauf auf Rechnung",
-        "invoiceNoticeText": "Ihre Rechnung wurde an Ihre E-Mail-Adresse gesendet. Bitte überweisen Sie den Betrag innerhalb von 14 Tagen. Überprüfen Sie auch Ihren Spam-Ordner — alle Zahlungserinnerungen werden ebenfalls per E-Mail versendet."
+        "invoiceNoticeText": "Ihre Rechnung wurde an Ihre E-Mail-Adresse gesendet. Bitte überweisen Sie den Betrag innerhalb von 14 Tagen. Überprüfen Sie auch Ihren Spam-Ordner — alle Zahlungserinnerungen werden ebenfalls per E-Mail versendet.",
+        "invoiceHow": {
+            "title": "So funktioniert der Kauf auf Rechnung",
+            "step1": "Sie bestellen und erhalten die Rechnung sofort per E-Mail.",
+            "step2": "Wir versenden Ihre Bestellung innerhalb von 1–2 Werktagen.",
+            "step3": "Sie überweisen den Betrag innerhalb von 14 Tagen.",
+            "noFee": "Keine zusätzlichen Kosten",
+            "payLater": "Erst erhalten, dann bezahlen"
+        }
     },
     "account": {
         "title": "Mein Konto",
