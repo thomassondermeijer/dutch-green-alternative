@@ -2,6 +2,7 @@ import { i18n, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Container } from "@/components/ui/Container/Container";
 import styles from "../content.module.css";
+import { BANK_DETAILS } from "@/lib/bank-details";
 
 export default async function ShippingReturnsPage({
     params,
@@ -42,6 +43,7 @@ export default async function ShippingReturnsPage({
             paymentItems: [
                 "Kauf auf Rechnung — Zahlung per Banküberweisung innerhalb von 14 Tagen nach Bestellung",
                 "Keine Rechnungsgebühr",
+                `Bankverbindung: ${BANK_DETAILS.accountHolder} · IBAN ${BANK_DETAILS.iban} · BIC ${BANK_DETAILS.bic}`,
             ],
         },
         nl: {
@@ -73,6 +75,7 @@ export default async function ShippingReturnsPage({
             paymentItems: [
                 "Betalen op factuur — betaling per bankoverschrijving binnen 14 dagen na bestelling",
                 "Geen factuurkosten",
+                `Rekeningnummer: ${BANK_DETAILS.accountHolder} · IBAN ${BANK_DETAILS.iban} · BIC ${BANK_DETAILS.bic}`,
             ],
         },
         en: {
@@ -104,6 +107,7 @@ export default async function ShippingReturnsPage({
             paymentItems: [
                 "Pay on invoice — payment by bank transfer within 14 days of ordering",
                 "No invoice fee",
+                `Bank account: ${BANK_DETAILS.accountHolder} · IBAN ${BANK_DETAILS.iban} · BIC ${BANK_DETAILS.bic}`,
             ],
         },
     };

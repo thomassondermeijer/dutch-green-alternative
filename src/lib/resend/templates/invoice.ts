@@ -1,3 +1,5 @@
+import { BANK_DETAILS, accountChangeNoticeHtml } from "@/lib/bank-details";
+
 type OrderItem = {
   name: string;
   quantity: number;
@@ -174,19 +176,20 @@ export function buildInvoiceEmail(data: InvoiceData): string {
             <!-- Payment Info Box -->
             <div style="background-color: #eff6ff; border: 2px solid #bfdbfe; border-radius: 10px; padding: 24px; margin-bottom: 24px;">
               <h3 style="margin: 0 0 16px; color: #1e40af; font-size: 16px; font-family: 'Outfit', sans-serif;">🏦 ${t.paymentInfo}</h3>
+              ${accountChangeNoticeHtml(data.locale)}
               <p style="margin: 0 0 12px; color: #374151;">${t.pleaseTransfer} <strong>${data.paymentDueDate}</strong> ${t.toAccount}:</p>
               <table cellpadding="0" cellspacing="0" style="width: 100%;">
                 <tr>
                   <td style="padding: 6px 0; color: #6b7280; width: 140px;">${t.accountHolder}:</td>
-                  <td style="padding: 6px 0; font-weight: 600;">Collection Services | Dutch Green Alternative</td>
+                  <td style="padding: 6px 0; font-weight: 600;">${BANK_DETAILS.accountHolder}</td>
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; color: #6b7280;">IBAN:</td>
-                  <td style="padding: 6px 0; font-weight: 600; font-family: monospace; font-size: 15px;">NL63 ABNA 0403 9468 08</td>
+                  <td style="padding: 6px 0; font-weight: 600; font-family: monospace; font-size: 15px;">${BANK_DETAILS.iban}</td>
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; color: #6b7280;">BIC:</td>
-                  <td style="padding: 6px 0; font-weight: 600; font-family: monospace;">ABNANL2A</td>
+                  <td style="padding: 6px 0; font-weight: 600; font-family: monospace;">${BANK_DETAILS.bic}</td>
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; color: #6b7280;">${t.reference}:</td>
