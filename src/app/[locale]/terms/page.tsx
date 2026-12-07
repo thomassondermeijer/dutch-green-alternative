@@ -45,8 +45,8 @@ const content: Record<Locale, {
             },
             {
                 id: "art2", title: "Artikel 2 – Identität des Unternehmers", paragraphs: [
-                    "GreenResults OÜ · Tornimäe 3, 10145 Tallinn, Estonia",
-                    "T: (020) 221-6195 · E: thomas@dutchgreenalternative.com · Handelskammer: 16624464 · USt-IdNr: EE102564897",
+                    "Coser · Rijswijkstraat 253, 1062 XN Amsterdam, Niederlande",
+                    "T: (020) 221-6195 · E: thomas@dutchgreenalternative.com · Handelsregister (KvK): 63416190 · USt-IdNr: NL002182577B59",
                 ]
             },
             {
@@ -163,8 +163,8 @@ const content: Record<Locale, {
             },
             {
                 id: "art2", title: "Artikel 2 – Identiteit van de ondernemer", paragraphs: [
-                    "GreenResults OÜ · Tornimäe 3, 10145 Tallinn, Estonia",
-                    "T: (020) 221-6195 · E: thomas@dutchgreenalternative.com · KvK: 16624464 · BTW-nr: EE102564897",
+                    "Coser · Rijswijkstraat 253, 1062 XN Amsterdam, Nederland",
+                    "T: (020) 221-6195 · E: thomas@dutchgreenalternative.com · KvK: 63416190 · BTW-id: NL002182577B59",
                 ]
             },
             {
@@ -281,8 +281,8 @@ const content: Record<Locale, {
             },
             {
                 id: "art2", title: "Article 2 – Identity of the Entrepreneur", paragraphs: [
-                    "GreenResults OÜ · Tornimäe 3, 10145 Tallinn, Estonia",
-                    "T: (020) 221-6195 · E: thomas@dutchgreenalternative.com · Chamber of Commerce: 16624464 · VAT: EE102564897",
+                    "Coser · Rijswijkstraat 253, 1062 XN Amsterdam, the Netherlands",
+                    "T: (020) 221-6195 · E: thomas@dutchgreenalternative.com · Chamber of Commerce (KvK): 63416190 · VAT: NL002182577B59",
                 ]
             },
             {

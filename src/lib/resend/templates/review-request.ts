@@ -116,7 +116,7 @@ export function buildReviewRequestEmail(data: ReviewRequestData): string {
         <tr>
           <td style="padding: 0 40px 24px;">
             <p style="margin: 0; color: #9ca3af; font-size: 11px; line-height: 1.6;">
-              GreenResults | Dutch Green Alternative · Tornimäe 3 · 10145 Tallinn · Handelsregisternummer: 16624464
+              Dutch Green Alternative · Coser · Rijswijkstraat 253 · 1062 XN Amsterdam · KvK: 63416190
             </p>
           </td>
         </tr>

@@ -150,7 +150,7 @@ export function buildMarketingNewsletterEmail(data: MarketingEmailData): string 
               ${t.privacyNotice}
             </p>
             <p style="margin: 0 0 12px; color: #94a3b8; font-size: 11px;">
-              GreenResults | Dutch Green Alternative · Tornimäe 3 · 10145 Tallinn
+              Dutch Green Alternative · Coser · Rijswijkstraat 253 · 1062 XN Amsterdam · KvK: 63416190
             </p>
             <a href="${unsubUrl}" style="color: #94a3b8; font-size: 11px; text-decoration: underline;">
               ${t.unsubscribe}
