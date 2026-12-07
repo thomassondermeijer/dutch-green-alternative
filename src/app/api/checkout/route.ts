@@ -222,6 +222,15 @@ async function registerCuroPayment(
 }
 
 // --- Main Handler ---
+// Payment methods customers can choose at checkout. Must match
+// ENABLED_PAYMENT_METHODS in CheckoutForm.tsx. Card/iDEAL/etc. go through
+// CURO (registerCuroPayment); re-enable them here and there together.
+const ACCEPTED_PAYMENT_METHODS = new Set(["invoice"]);
+
+// Invoice is currently the only method, so any fee would be unavoidable and
+// would have to be included in the advertised prices. Keep it at 0.
+const INVOICE_SURCHARGE = 0;
+
 export async function POST(req: NextRequest) {
     try {
         const body: CheckoutBody = await req.json();
@@ -240,6 +249,17 @@ export async function POST(req: NextRequest) {
             );
         }
 
+        // Only invoice is accepted for now. Reject anything else instead of
+        // silently switching it, so a customer on a stale checkout page who
+        // picked iDEAL isn't surprised by an invoice.
+        const chosenPaymentMethod = body.paymentMethod || "invoice";
+        if (!ACCEPTED_PAYMENT_METHODS.has(chosenPaymentMethod)) {
+            return new Response(
+                JSON.stringify({ error: "This payment method is not available. Please reload the page and pay on invoice." }),
+                { status: 400, headers: { "Content-Type": "application/json" } }
+            );
+        }
+
         // 1. Calculate totals
         const subtotal = body.items.reduce(
             (sum, item) => sum + item.price * item.quantity,
@@ -247,8 +267,8 @@ export async function POST(req: NextRequest) {
         );
         const shippingCost = subtotal >= 65 ? 0 : 4.95;
         const discountAmount = body.discountAmount || 0;
-        const isInvoice = body.paymentMethod === "invoice";
-        const invoiceSurcharge = isInvoice ? 1.99 : 0;
+        const isInvoice = chosenPaymentMethod === "invoice";
+        const invoiceSurcharge = isInvoice ? INVOICE_SURCHARGE : 0;
         const total = subtotal + shippingCost + invoiceSurcharge - discountAmount;
 
         // 2. Upsert customer
@@ -297,7 +317,7 @@ export async function POST(req: NextRequest) {
                 language: body.locale,
                 coupon_code: body.couponCode || null,
                 carrier_id: body.carrierId || null,
-                payment_method: body.paymentMethod || "ideal",
+                payment_method: chosenPaymentMethod,
                 invoice_surcharge: invoiceSurcharge,
                 payment_status: "unpaid",
                 ...(isInvoice ? {
@@ -430,7 +450,7 @@ export async function POST(req: NextRequest) {
         }
 
         // --- STANDARD PAYMENT FLOW ---
-        const paymentMethod = body.paymentMethod || "ideal";
+        const paymentMethod = chosenPaymentMethod;
         const totalCents = Math.round(total * 100);
 
         // Get client IP for CardGate

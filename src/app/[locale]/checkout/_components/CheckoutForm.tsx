@@ -26,6 +26,10 @@ type Carrier = {
     title: string;
 };
 
+// Payment methods shown at checkout. Must match ACCEPTED_PAYMENT_METHODS in
+// /api/checkout, which rejects anything else. Add "ideal" etc. back to both.
+const ENABLED_PAYMENT_METHODS: string[] = ["invoice"];
+
 export function CheckoutForm({ locale, dict }: CheckoutFormProps) {
     const { items, subtotal, hasReachedFreeShipping, clearCart } = useCart();
     const [sameAsShipping, setSameAsShipping] = useState(true);
@@ -39,7 +43,7 @@ export function CheckoutForm({ locale, dict }: CheckoutFormProps) {
     const [isValidatingCoupon, setIsValidatingCoupon] = useState(false);
 
     // Payment method
-    const [paymentMethod, setPaymentMethod] = useState("ideal");
+    const [paymentMethod, setPaymentMethod] = useState<string>(ENABLED_PAYMENT_METHODS[0]);
 
     // Shipping carriers from Acut
     const [carriers, setCarriers] = useState<Carrier[]>([]);
@@ -89,7 +93,8 @@ export function CheckoutForm({ locale, dict }: CheckoutFormProps) {
     }, []);
 
     const shippingCost = hasReachedFreeShipping ? 0 : 4.95;
-    const invoiceSurcharge = paymentMethod === "invoice" ? 1.99 : 0;
+    // Must match INVOICE_SURCHARGE in /api/checkout. 0 while invoice is the only method.
+    const invoiceSurcharge = 0;
 
     // Calculate discount
     let discountAmount = 0;
@@ -371,7 +376,7 @@ export function CheckoutForm({ locale, dict }: CheckoutFormProps) {
                             { id: "creditcard", label: "Credit Card", icon: "/icons/payments/creditcard.svg" },
                             { id: "sofortbanking", label: "SOFORT", icon: "/icons/payments/sofort.svg" },
                             { id: "invoice", label: dict.checkout.payOnInvoice || "Pay on Invoice", icon: "/icons/payments/invoice.svg" },
-                        ].map((method) => (
+                        ].filter((method) => ENABLED_PAYMENT_METHODS.includes(method.id)).map((method) => (
                             <label
                                 key={method.id}
                                 className={`${styles.paymentOption} ${paymentMethod === method.id ? styles.paymentOptionActive : ""}`}
@@ -387,9 +392,6 @@ export function CheckoutForm({ locale, dict }: CheckoutFormProps) {
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={method.icon} alt={method.label} className={styles.paymentIcon} width="40" height="28" />
                                 <span className={styles.paymentLabel}>{method.label}</span>
-                                {method.id === "invoice" && (
-                                    <span style={{ fontSize: "0.7rem", color: "#6b7280", marginLeft: "4px" }}>+€1.99</span>
-                                )}
                             </label>
                         ))}
                     </div>

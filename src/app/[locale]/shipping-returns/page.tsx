@@ -40,11 +40,8 @@ export default async function ShippingReturnsPage({
             ],
             paymentTitle: "Zahlungsmethoden",
             paymentItems: [
-                "iDEAL",
-                "Bancontact",
-                "Kreditkarte (Visa, Mastercard)",
-                "SOFORT Banking",
-                "PayPal",
+                "Kauf auf Rechnung — Zahlung per Banküberweisung innerhalb von 14 Tagen nach Bestellung",
+                "Keine Rechnungsgebühr",
             ],
         },
         nl: {
@@ -74,11 +71,8 @@ export default async function ShippingReturnsPage({
             ],
             paymentTitle: "Betaalmethoden",
             paymentItems: [
-                "iDEAL",
-                "Bancontact",
-                "Creditcard (Visa, Mastercard)",
-                "SOFORT Banking",
-                "PayPal",
+                "Betalen op factuur — betaling per bankoverschrijving binnen 14 dagen na bestelling",
+                "Geen factuurkosten",
             ],
         },
         en: {
@@ -108,11 +102,8 @@ export default async function ShippingReturnsPage({
             ],
             paymentTitle: "Payment Methods",
             paymentItems: [
-                "iDEAL",
-                "Bancontact",
-                "Credit Card (Visa, Mastercard)",
-                "SOFORT Banking",
-                "PayPal",
+                "Pay on invoice — payment by bank transfer within 14 days of ordering",
+                "No invoice fee",
             ],
         },
     };

@@ -161,10 +161,10 @@ export function buildInvoiceEmail(data: InvoiceData): string {
                 <td style="padding: 6px 0; color: #6b7280;">${t.shipping}</td>
                 <td style="padding: 6px 0; text-align: right;">${data.shipping === 0 ? "✓ Free" : `€${data.shipping.toFixed(2)}`}</td>
               </tr>
-              <tr>
+              ${data.invoiceSurcharge > 0 ? `<tr>
                 <td style="padding: 6px 0; color: #6b7280;">${t.invoiceSurcharge}</td>
                 <td style="padding: 6px 0; text-align: right;">€${data.invoiceSurcharge.toFixed(2)}</td>
-              </tr>
+              </tr>` : ""}
               <tr>
                 <td style="padding: 12px 0 0; font-size: 20px; font-weight: bold; border-top: 2px solid #e5e7eb;">${t.total}</td>
                 <td style="padding: 12px 0 0; text-align: right; font-size: 20px; font-weight: bold; border-top: 2px solid #e5e7eb; color: #2d5a3d;">€${data.total.toFixed(2)}</td>
